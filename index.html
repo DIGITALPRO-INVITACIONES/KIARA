@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mi biblioteca</title>
+<meta name="claude:search" content="Biblioteca personal y lector de libros en PDF, parecido a un Kindle. Se agregan PDF, se ordenan en estantes y se leen con letra grande ajustable o como página original, con índice, marcadores, búsqueda y progreso guardado. Portadas sobre estantes negros en fondo amarillo azufre con acentos rojos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@0,400;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="casa">
+  <header>
+    <h1>Mi biblioteca</h1>
+    <button id="agregar" class="rojo">Agregar PDF</button>
+    <input type="file" id="archivo" accept="application/pdf,.pdf" multiple hidden>
+  </header>
+  <p id="aviso" role="status" hidden></p>
+  <section id="seguir" hidden></section>
+  <div id="filtros">
+    <input type="search" id="buscar" placeholder="Buscar por título o autor" aria-label="Buscar libro">
+    <nav id="chips" aria-label="Estantes"></nav>
+  </div>
+  <section id="estantes"><p class="nada">Abriendo tu biblioteca…</p></section>
+  <footer id="espacio"></footer>
+</main>
+
+<section id="lector" hidden aria-label="Lector">
+  <div id="barra">
+    <button id="volver">← Biblioteca</button>
+    <strong id="nombre"></strong>
+    <button id="marcar" aria-pressed="false">Marcar</button>
+    <button id="verindice">Índice</button>
+    <button id="veraa" aria-label="Letra y colores">Aa</button>
+  </div>
+  <div id="vista" tabindex="0">
+    <div id="hoja"><div id="texto"></div></div>
+    <div id="lienzo"><canvas id="pagina"></canvas></div>
+    <p id="carga" role="status"></p>
+  </div>
+  <div id="pie">
+    <button id="antes" aria-label="Página anterior">‹</button>
+    <label><input type="range" id="ir" min="1" value="1" aria-label="Ir a la página"><span id="donde"></span></label>
+    <button id="despues" aria-label="Página siguiente">›</button>
+  </div>
+
+  <aside id="panelaa" class="panel" hidden>
+    <h2>Cómo leer</h2>
+    <div class="grupo" id="modos"><button data-v="texto">Letra grande</button><button data-v="pagina">Página original</button></div>
+    <p id="sintexto" hidden>Este PDF está escaneado: son fotos de las páginas, así que solo se puede ver la página original.</p>
+    <h2 id="tamt">Tamaño</h2>
+    <div class="grupo" id="tam"><button data-v="-1" aria-label="Más chico">A−</button><output id="tamv"></output><button data-v="1" aria-label="Más grande">A+</button></div>
+    <h2>Color</h2>
+    <div class="grupo" id="temas"><button data-v="blanco">Blanco</button><button data-v="sepia">Sepia</button><button data-v="noche">Noche</button></div>
+    <div class="solotexto">
+    <h2>Tipo de letra</h2>
+    <div class="grupo" id="letras"><button data-v="serif">Clásica</button><button data-v="sans">Simple</button></div>
+    <h2>Espacio entre líneas</h2>
+    <div class="grupo" id="lineas"><button data-v="1.4">Junto</button><button data-v="1.6">Normal</button><button data-v="1.9">Amplio</button></div>
+    </div>
+  </aside>
+
+  <aside id="panelin" class="panel" hidden>
+    <form id="fbusca"><input type="search" id="q" placeholder="Buscar en este libro" aria-label="Buscar en este libro"><button class="rojo">Buscar</button></form>
+    <div id="hallazgos"></div>
+    <h2>Marcadores</h2><div id="marcas"></div>
+    <h2>Índice</h2><div id="indice"></div>
+  </aside>
+</section>
+
+<dialog id="ficha">
+  <form method="dialog" id="fficha">
+    <h2>Datos del libro</h2>
+    <label>Título<input id="ftitulo" required></label>
+    <label>Autor<input id="fautor"></label>
+    <label>Estante<input id="festante" list="lestantes" placeholder="Alquimia, Magia, Masonería…"></label>
+    <datalist id="lestantes"></datalist>
+    <p id="fnota"></p>
+    <div class="fila"><button type="button" id="fborrar">Eliminar</button><span></span><button type="button" id="fsubir" hidden>Guardar en la nube</button><button type="button" id="fcancelar">Cancelar</button><button class="rojo">Guardar</button></div>
+  </form>
+</dialog>
+<div id="soltar" hidden>Suelta tus PDF aquí</div>
+
+<script src="pdf.min.js"></script>
+<script src="texto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

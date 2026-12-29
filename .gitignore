@@ -1,0 +1,4 @@
+# Los libros personales no se suben: pueden tener derechos de autor
+*.pdf
+*.epub
+!libro-ejemplo/la-tabla-de-esmeralda.pdf
